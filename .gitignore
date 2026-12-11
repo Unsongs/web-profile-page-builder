@@ -1,0 +1,22 @@
+# Konfigurasi lokal (berisi password database)
+config/config.php
+.env
+
+# File upload dari pengguna (bukan kode)
+uploads/*
+!uploads/.gitkeep
+
+# File sistem dan editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Log dan cadangan
+*.log
+*.bak
+*.tmp
+
+# Jika nanti memakai Composer atau npm
+vendor/
+node_modules/
