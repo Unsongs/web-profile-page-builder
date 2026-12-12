@@ -20,7 +20,7 @@ Dibuat dengan PHP native (tanpa framework) dan MySQL.
 4. Buat database `webprofile` (charset `utf8mb4`), lalu impor `database/database_webprofile.sql`.
 5. Buka `base_url` + `/admin/login.php`, login dengan:
    - Username: `admin`
-   - Password: `ChangeMe123!`
+   - Password: `Kyuunza123!`
 
 `config/config.php` tidak ikut Git (berisi pengaturan lokal masing-masing). Jangan di-commit.
 
