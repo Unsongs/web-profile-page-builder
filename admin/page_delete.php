@@ -1,9 +1,9 @@
 <?php
 // admin/page_delete.php - Proses hapus halaman (hanya POST) (Orang 2)
 
-// TODO: samakan dengan pages.php
-require_once __DIR__ . '/includes/bootstrap.php';   // <- sesuaikan
-// require_login();                                  // <- sesuaikan
+// File proses saja (tanpa tampilan), jadi tidak memuat header.php dan footer.php.
+require __DIR__ . '/includes/auth.php';
+require_login();
 require_once __DIR__ . '/includes/page_helpers.php';
 
 // Hanya boleh lewat POST

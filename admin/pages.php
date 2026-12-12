@@ -1,10 +1,11 @@
 <?php
 // admin/pages.php - Daftar halaman (Orang 2)
 
-// TODO: samakan 3 baris di bawah dengan pola file admin lain (mis. dashboard.php).
-// Intinya: load config/koneksi $pdo, cek login admin, dan load fungsi e().
-require_once __DIR__ . '/includes/bootstrap.php';   // <- sesuaikan nama file
-// require_login();                                  // <- sesuaikan fungsi cek login
+require __DIR__ . '/includes/auth.php';
+require_login();
+
+$pageTitle  = 'Halaman';
+$activeMenu = 'pages';        // samakan dengan 'key' di sidebar.php
 
 // Pesan flash: tampil sekali, lalu dihapus
 $flash = $_SESSION['flash'] ?? null;
@@ -23,8 +24,7 @@ $statusLabel = [
     'archived'  => ['Archived',  '#854d0e', '#fef9c3'],  // kuning
 ];
 
-$pageTitle = 'Halaman';
-// require __DIR__ . '/includes/header.php';         // <- sesuaikan (header + sidebar)
+require __DIR__ . '/includes/header.php';
 ?>
 
 <div class="box">
@@ -96,5 +96,4 @@ $pageTitle = 'Halaman';
     </table>
 </div>
 
-<?php
-// require __DIR__ . '/includes/footer.php';         // <- sesuaikan
+<?php require __DIR__ . '/includes/footer.php'; ?>

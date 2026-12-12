@@ -6,7 +6,7 @@ $menu = [
     ['key' => 'dashboard', 'label' => 'Dashboard', 'url' => '/admin/index.php'],
 
     ['heading' => 'Page Builder'],
-    ['key' => 'pages',      'label' => 'Halaman',    'url' => null],   // orang 2 dan 3
+    ['key' => 'pages',      'label' => 'Halaman',    'url' => '/admin/pages.php'],   // orang 2 dan 3
     ['key' => 'menus',      'label' => 'Navigasi',   'url' => null],   // orang 5
     ['key' => 'theme',      'label' => 'Tampilan',   'url' => null],   // orang 5
 

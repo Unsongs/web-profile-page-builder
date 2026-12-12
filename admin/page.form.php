@@ -1,13 +1,15 @@
 <?php
 // admin/page_form.php - Form tambah & ubah halaman (Orang 2)
 
-// TODO: samakan dengan pages.php (bootstrap, cek login, header)
-require_once __DIR__ . '/includes/bootstrap.php';   // <- sesuaikan
-// require_login();                                  // <- sesuaikan
+require __DIR__ . '/includes/auth.php';
+require_login();
 require_once __DIR__ . '/includes/page_helpers.php';
 
 $id     = isset($_GET['id']) ? (int)$_GET['id'] : 0;   // 0 = mode tambah
 $isEdit = $id > 0;
+
+$pageTitle  = $isEdit ? 'Ubah Halaman' : 'Tambah Halaman';
+$activeMenu = 'pages';        // samakan dengan 'key' di sidebar.php
 
 $statuses  = ['draft' => 'Draft', 'published' => 'Published', 'archived' => 'Archived'];
 $pageTypes = ['standard' => 'Standard', 'homepage' => 'Homepage', 'archive' => 'Archive'];
@@ -163,8 +165,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$pageTitle = $isEdit ? 'Ubah Halaman' : 'Tambah Halaman';
-// require __DIR__ . '/includes/header.php';         // <- sesuaikan
+require __DIR__ . '/includes/header.php';
 ?>
 
 <div class="box">
@@ -257,5 +258,4 @@ $pageTitle = $isEdit ? 'Ubah Halaman' : 'Tambah Halaman';
     </form>
 </div>
 
-<?php
-// require __DIR__ . '/includes/footer.php';         // <- sesuaikan
+<?php require __DIR__ . '/includes/footer.php'; ?>
