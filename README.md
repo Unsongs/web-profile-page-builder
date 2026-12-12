@@ -14,10 +14,10 @@ Dibuat dengan PHP native (tanpa framework) dan MySQL.
    git checkout develop
    ```
 3. Salin `config/config.example.php` menjadi `config/config.php`, lalu sesuaikan:
-   - `db.name` : nama database (disarankan `webprofile`)
+   - `db.name` : nama database (disarankan `db_webprofile`)
    - `db.user` dan `db.pass` : Laragon/XAMPP biasanya `root` dan kosong
    - `app.base_url` : alamat proyek, contoh `http://localhost/web-profile-page-builder`
-4. Buat database `webprofile` (charset `utf8mb4`), lalu impor `database/database_webprofile.sql`.
+4. Buat database `db_webprofile` (charset `utf8mb4`), lalu impor `database/database_webprofile.sql`. (Kalau sudah punya database sql langsung saja impor ke direktori database/)
 5. Buka `base_url` + `/admin/login.php`, login dengan:
    - Username: `admin`
    - Password: `Kyuunza123!`
