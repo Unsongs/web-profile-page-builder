@@ -9,7 +9,7 @@ Dibuat dengan PHP native (tanpa framework) dan MySQL.
 1. Pasang Laragon (atau XAMPP) dan Git.
 2. Clone repo ke folder web server (`C:\laragon\www\`):
    ```bash
-   git clone https://github.com/USERNAME/web-profile-page-builder.git
+   git clone https://github.com/Unsongs/web-profile-page-builder.git
    cd web-profile-page-builder
    git checkout develop
    ```
