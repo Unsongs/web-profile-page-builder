@@ -20,3 +20,6 @@ Thumbs.db
 # Jika nanti memakai Composer atau npm
 vendor/
 node_modules/
+
+#tes koneksi database
+tes_*.php
