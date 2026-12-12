@@ -4,7 +4,7 @@
 -- Stack    : PHP Native + PDO + MySQL 8.0+
 -- Charset  : utf8mb4
 -- Catatan  : Ganti password seed administrator setelah login.
---            Password awal: ChangeMe123!
+--            Password awal: Kyuunza123!
 --            Hash di bawah adalah bcrypt untuk password tersebut.
 -- ============================================================
 
@@ -468,7 +468,7 @@ SET FOREIGN_KEY_CHECKS = 1;
 
 -- Administrator awal.
 -- Username: admin
--- Password awal: ChangeMe123!
+-- Password awal: Kyuunza123!
 -- Segera ganti password setelah login pertama.
 INSERT INTO wp_users (id, name, username, email, password, status)
 VALUES
