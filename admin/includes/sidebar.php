@@ -1,4 +1,5 @@
 <?php
+$activeMenu = $activeMenu ?? '';
 // key = dipakai untuk menandai menu aktif ($activeMenu di halaman)
 // url = isi alamat file saat halamannya sudah dibuat, contoh: '/admin/pages.php'
 $menu = [
