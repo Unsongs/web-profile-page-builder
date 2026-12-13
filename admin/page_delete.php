@@ -4,7 +4,6 @@
 // File proses saja (tanpa tampilan), jadi tidak memuat header.php dan footer.php.
 require __DIR__ . '/includes/auth.php';
 require_login();
-require_once __DIR__ . '/includes/page_helpers.php';
 
 // Hanya boleh lewat POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

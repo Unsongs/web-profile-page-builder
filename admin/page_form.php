@@ -3,7 +3,6 @@
 
 require __DIR__ . '/includes/auth.php';
 require_login();
-require_once __DIR__ . '/includes/page_helpers.php';
 
 $id     = isset($_GET['id']) ? (int)$_GET['id'] : 0;   // 0 = mode tambah
 $isEdit = $id > 0;
@@ -52,25 +51,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $data['meta_keywords']    = trim($_POST['meta_keywords'] ?? '');
     $data['status']           = $_POST['status'] ?? 'draft';
     $data['is_homepage']      = isset($_POST['is_homepage']) ? 1 : 0;
-    $data['sort_order']       = trim((string)($_POST['sort_order'] ?? '0'));
+
+    // Urutan kosong dianggap 0
+    $sortRaw = trim((string)($_POST['sort_order'] ?? ''));
+    $data['sort_order'] = ($sortRaw === '') ? '0' : $sortRaw;
 
     // Slug kosong -> otomatis dari judul; selain itu dibersihkan
     $data['slug'] = slugify($data['slug'] !== '' ? $data['slug'] : $data['title']);
 
-    // --- Validasi ---
-    // CATATAN: batas title/slug/template (255/255/100) adalah asumsi; cek di SQL dan samakan.
+    // --- Validasi (batas panjang sesuai kolom di database) ---
     if ($data['title'] === '') {
         $errors[] = 'Judul wajib diisi.';
-    } elseif (mb_strlen($data['title']) > 255) {
-        $errors[] = 'Judul maksimal 255 karakter.';
+    } elseif (mb_strlen($data['title']) > 200) {
+        $errors[] = 'Judul maksimal 200 karakter.';
     }
 
     if ($data['slug'] === '') {
         $errors[] = 'Slug wajib diisi (judul harus mengandung huruf atau angka).';
     } elseif (!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $data['slug'])) {
         $errors[] = 'Slug hanya boleh berisi huruf kecil, angka, dan tanda hubung.';
-    } elseif (mb_strlen($data['slug']) > 255) {
-        $errors[] = 'Slug maksimal 255 karakter.';
+    } elseif (mb_strlen($data['slug']) > 200) {
+        $errors[] = 'Slug maksimal 200 karakter.';
     } else {
         $cek = $pdo->prepare('SELECT COUNT(*) FROM wp_pages WHERE slug = ? AND id <> ?');
         $cek->execute([$data['slug'], $id]);
@@ -99,6 +100,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     if (!preg_match('/^-?\d+$/', $data['sort_order'])) {
         $errors[] = 'Urutan harus berupa angka.';
+    }
+
+    // Beranda harus tampil di website, jadi wajib Published
+    if ($data['is_homepage'] && $data['status'] !== 'published') {
+        $errors[] = 'Halaman beranda harus berstatus Published agar tampil di website.';
     }
     // Website butuh satu beranda: jangan biarkan beranda lama dilepas tanpa pengganti
     if ($existing && $existing['is_homepage'] && !$data['is_homepage']) {
@@ -168,94 +174,103 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 require __DIR__ . '/includes/header.php';
 ?>
 
-<div class="box">
-    <h2><?= e($pageTitle) ?></h2>
+<div class="box primary">
+    <div class="box-title"><?= e($pageTitle) ?></div>
 
-    <?php if ($errors): ?>
-        <div style="padding:10px 14px; margin-bottom:12px; border-radius:6px; background:#fee2e2;">
-            <ul style="margin:0; padding-left:18px;">
-                <?php foreach ($errors as $err): ?>
-                    <li><?= e($err) ?></li>
-                <?php endforeach; ?>
-            </ul>
-        </div>
-    <?php endif; ?>
+    <div class="box-body">
+        <?php if ($errors): ?>
+            <div class="alert alert-error">
+                <ul>
+                    <?php foreach ($errors as $err): ?>
+                        <li><?= e($err) ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+        <?php endif; ?>
 
-    <form method="post" action="page_form.php<?= $isEdit ? '?id=' . (int)$id : '' ?>">
-        <p>
-            <label>Judul *<br>
-                <input type="text" name="title" maxlength="255" required style="width:100%;"
+        <form method="post" action="page_form.php<?= $isEdit ? '?id=' . (int)$id : '' ?>">
+            <div class="form-group">
+                <label for="title">Judul *</label>
+                <input type="text" id="title" name="title" class="form-control" maxlength="200" required
                        value="<?= e($data['title']) ?>">
-            </label>
-        </p>
-        <p>
-            <label>Slug (kosongkan untuk dibuat otomatis dari judul)<br>
-                <input type="text" name="slug" maxlength="255" style="width:100%;"
+            </div>
+
+            <div class="form-group">
+                <label for="slug">Slug</label>
+                <input type="text" id="slug" name="slug" class="form-control" maxlength="200"
                        value="<?= e($data['slug']) ?>">
-            </label>
-        </p>
-        <p>
-            <label>Jenis halaman<br>
-                <select name="page_type">
+                <div class="form-hint">Kosongkan untuk dibuat otomatis dari judul. Hanya huruf kecil, angka, dan tanda hubung.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="page_type">Jenis halaman</label>
+                <select id="page_type" name="page_type" class="form-control">
                     <?php foreach ($pageTypes as $val => $lbl): ?>
                         <option value="<?= e($val) ?>" <?= $data['page_type'] === $val ? 'selected' : '' ?>><?= e($lbl) ?></option>
                     <?php endforeach; ?>
                 </select>
-            </label>
-        </p>
-        <p>
-            <label>Template<br>
-                <input type="text" name="template" maxlength="100" value="<?= e($data['template']) ?>">
-            </label>
-        </p>
-        <p>
-            <label>Ringkasan<br>
-                <textarea name="excerpt" rows="3" style="width:100%;"><?= e($data['excerpt']) ?></textarea>
-            </label>
-        </p>
-        <p>
-            <label>Meta title (maks. 255)<br>
-                <input type="text" name="meta_title" maxlength="255" style="width:100%;"
+            </div>
+
+            <div class="form-group">
+                <label for="template">Template</label>
+                <input type="text" id="template" name="template" class="form-control" maxlength="100"
+                       value="<?= e($data['template']) ?>">
+            </div>
+
+            <div class="form-group">
+                <label for="excerpt">Ringkasan</label>
+                <textarea id="excerpt" name="excerpt" class="form-control" rows="3"><?= e($data['excerpt']) ?></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="meta_title">Meta title</label>
+                <input type="text" id="meta_title" name="meta_title" class="form-control" maxlength="255"
                        value="<?= e($data['meta_title']) ?>">
-            </label>
-        </p>
-        <p>
-            <label>Meta description (maks. 320)<br>
-                <textarea name="meta_description" rows="3" maxlength="320" style="width:100%;"><?= e($data['meta_description']) ?></textarea>
-            </label>
-        </p>
-        <p>
-            <label>Meta keywords (maks. 500)<br>
-                <input type="text" name="meta_keywords" maxlength="500" style="width:100%;"
+                <div class="form-hint">Maksimal 255 karakter.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="meta_description">Meta description</label>
+                <textarea id="meta_description" name="meta_description" class="form-control" rows="3"
+                          maxlength="320"><?= e($data['meta_description']) ?></textarea>
+                <div class="form-hint">Maksimal 320 karakter.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="meta_keywords">Meta keywords</label>
+                <input type="text" id="meta_keywords" name="meta_keywords" class="form-control" maxlength="500"
                        value="<?= e($data['meta_keywords']) ?>">
-            </label>
-        </p>
-        <p>
-            <label>Status<br>
-                <select name="status">
+                <div class="form-hint">Maksimal 500 karakter.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="status">Status</label>
+                <select id="status" name="status" class="form-control">
                     <?php foreach ($statuses as $val => $lbl): ?>
                         <option value="<?= e($val) ?>" <?= $data['status'] === $val ? 'selected' : '' ?>><?= e($lbl) ?></option>
                     <?php endforeach; ?>
                 </select>
-            </label>
-        </p>
-        <p>
-            <label>
-                <input type="checkbox" name="is_homepage" value="1" <?= $data['is_homepage'] ? 'checked' : '' ?>>
-                Jadikan beranda
-            </label>
-        </p>
-        <p>
-            <label>Urutan<br>
-                <input type="number" name="sort_order" value="<?= e($data['sort_order']) ?>">
-            </label>
-        </p>
+            </div>
 
-        <p>
-            <button type="submit" class="btn">Simpan</button>
-            <a href="pages.php" class="btn">Batal</a>
-        </p>
-    </form>
+            <div class="form-group">
+                <label style="font-weight:normal;">
+                    <input type="checkbox" name="is_homepage" value="1" <?= $data['is_homepage'] ? 'checked' : '' ?>>
+                    Jadikan beranda (harus berstatus Published)
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label for="sort_order">Urutan</label>
+                <input type="number" id="sort_order" name="sort_order" class="form-control" style="max-width:160px;"
+                       value="<?= e($data['sort_order']) ?>">
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-success">Simpan</button>
+                <a href="pages.php" class="btn btn-default">Batal</a>
+            </div>
+        </form>
+    </div>
 </div>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>

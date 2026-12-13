@@ -25,3 +25,8 @@ $activeMenu = $activeMenu ?? '';
         </header>
 
         <main class="content">
+            <?php if ($flash = get_flash()): ?>
+                <div class="alert alert-<?= ($flash['type'] ?? '') === 'error' ? 'error' : 'success' ?>">
+                    <?= e($flash['message'] ?? '') ?>
+                </div>
+            <?php endif; ?>

@@ -21,7 +21,7 @@ return [
 
     // ---------- Aplikasi ----------
     'app' => [
-        'name'     => 'Web Profile Page Builder',
+        'name'     => 'Kyuunza',
         // Alamat dasar proyek, TANPA garis miring di akhir.
         // Sesuaikan dengan nama folder di htdocs/www.
         'base_url' => 'http://localhost/web-profile-page-builder',
