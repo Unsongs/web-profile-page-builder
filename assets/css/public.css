@@ -1,0 +1,36 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Segoe UI", system-ui, sans-serif; line-height: 1.6; background: var(--bg); color: var(--text); }
+.container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 24px; }
+.site-header, .site-footer { padding: 18px 0; }
+.site-header a { color: var(--primary); font-weight: 600; text-decoration: none; }
+.site-footer { background: var(--text); color: var(--bg); }
+.section-hero { position: relative; display: flex; align-items: center; padding: 64px 0;
+                background: var(--primary) center / cover no-repeat; color: #fff; }
+.hero-overlay { position: absolute; inset: 0; background: rgba(0, 0, 0, .4); }
+.section-hero .container { position: relative; }
+.hero-content h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.15; margin: 8px 0 16px; }
+.align-left { text-align: left; }
+.align-center { text-align: center; margin: 0 auto; }
+.align-right { text-align: right; margin-left: auto; }
+.btn-hero { display: inline-block; margin-top: 24px; padding: 12px 28px; background: var(--accent);
+            color: #111; font-weight: 600; text-decoration: none; border-radius: var(--radius); }
+.not-found { padding-top: 80px; padding-bottom: 80px; text-align: center; }
+@media (max-width: 700px) { .hero-content { max-width: 100% !important; } }
+
+/* Menu */
+.menu, .menu ul { list-style: none; }
+.menu { display: flex; flex-wrap: wrap; gap: 28px; }
+.menu li { position: relative; }
+.menu ul { display: none; position: absolute; top: 100%; left: 0; min-width: 180px; z-index: 5;
+           background: var(--bg); padding: 8px 12px; border: 1px solid #ddd; border-radius: var(--radius); }
+.menu li:hover > ul, .menu li:focus-within > ul { display: block; }
+
+/* Kartu dan galeri */
+.section { padding-top: 56px; padding-bottom: 56px; text-align: center; }
+.section h2 { color: var(--primary); }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px; }
+.card { border: 1px solid #ddd; border-top: 4px solid var(--secondary); border-radius: var(--radius);
+        padding: 24px; text-align: left; }
+.grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+.empty { margin-top: 20px; opacity: .7; }
+@media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
