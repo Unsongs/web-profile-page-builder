@@ -33,6 +33,8 @@ function section_types(): array
                 'button_url'     => $btnUrl,
                 'text_alignment' => ['label' => 'Rata teks', 'type' => 'select',
                                      'options' => $rata, 'default' => 'left'],
+        'added_by'       => ['label' => 'Ditambah oleh', 'type' => 'text',
+                     'hint' => 'Nama orang yang menambahkan section ini.'],
             ],
             'layout'  => [
                 'height'        => ['label' => 'Tinggi', 'type' => 'text', 'default' => '600px',
